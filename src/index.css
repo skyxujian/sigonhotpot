@@ -1,0 +1,220 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+==========================================================================
+【AI HANDOVER NOTE】
+1. DESIGN PHILOSOPHY:
+   - Primary concept: Data-Driven Intelligence with Fire Energy
+   - Visual style: Dark professional SaaS dashboard with hotpot-inspired accent colors (vibrant red-orange representing fire and culinary passion)
+   - Rationale: This is a B2B lead intelligence tool for restaurant operators in HCMC. The design must convey professionalism, data clarity, and actionable insights while incorporating cultural warmth through fire/hotpot color symbolism. Dark mode reduces eye strain during extended monitoring sessions.
+   - Atmosphere: Neo-minimalism meets data density - clean surfaces with rich information architecture, inspired by modern analytics platforms like Mixpanel and Amplitude
+
+2. TYPOGRAPHY:
+   - Sans: Inter for Latin UI + Noto Sans SC for Simplified Chinese ensures excellent readability across Vietnamese and Chinese text. Inter's geometric precision suits data-heavy interfaces while maintaining approachability.
+   - Mono: JetBrains Mono for displaying platform IDs, phone numbers, timestamps, and technical data. Its clear distinction between similar characters (0/O, 1/l/I) is critical for customer contact information accuracy.
+   - Hierarchy: Use font-weight variations (400 for body, 500 for labels, 600 for headings, 700 for key metrics) rather than size changes to maintain information density.
+
+3. COLOR SYSTEM:
+   - Brand primary: Hotpot Fire Red (Hue 15°) - represents culinary passion, urgency, and the core product (hotpot). This warm red-orange evokes the visual of boiling broth and creates emotional connection to the restaurant industry.
+   - Color mapping: --brand → --primary (CTA buttons, active states), --accent (highlights, badges), --ring (focus states)
+   - Semantic colors:
+     * success (Hue 150°): Green for confirmed leads, successful exports, positive metrics
+     * warning (Hue 45°): Amber for medium-intent signals, pending actions
+     * destructive (Hue 10°): Deep red for delete actions, low-quality leads
+   - Chart colors: 5-color palette spanning warm (red-orange) to cool (teal-blue) for multi-platform data visualization, ensuring clear distinction in analytics dashboards
+   - Dark mode strategy: Deep charcoal background (L 0.12) with elevated surfaces using subtle lightness increases, maintaining WCAG AAA contrast for critical data like phone numbers and customer names
+
+4. USAGE GUIDE:
+   - Layout: Full-width dashboard with sidebar navigation (collapsed on mobile). Main content area uses Bento-style modular cards for customer profiles, search filters, and analytics widgets.
+   - Key UI patterns:
+     * Customer cards: White/light border with subtle shadow, displaying avatar, name, platform icon, district tag, intent score badge
+     * Data tables: Zebra striping with hover states, sortable columns, inline actions
+     * Search bar: Prominent top position with real-time suggestions, platform filter chips
+     * Analytics: Line/bar charts using chart_1-5 colors, tooltips on hover
+   - Special effects:
+     * Subtle backdrop-blur on modal overlays and dropdowns
+     * Rim-light effect on elevated cards (1px top border with lighter shade)
+     * Smooth transitions (200ms) for interactive elements
+     * Badge glow effect for high-intent leads using primary color with reduced opacity
+   - Accessibility: Ensure all interactive elements have 44x44px touch targets for mobile, use semantic HTML, provide Vietnamese/Chinese aria-labels
+   - Performance: Virtualize long customer lists, lazy-load analytics charts, optimize for 3G networks common in Vietnam
+==========================================================================
+*/
+
+:root {
+  /* Typography */
+  --font-sans: Inter, 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Core UI Tokens */
+  --background: oklch(0.99 0.002 270);
+  --foreground: oklch(0.15 0.01 270);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.01 270);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.01 270);
+  --primary: oklch(0.55 0.22 15);
+  --primary-foreground: oklch(0.99 0.01 15);
+  --secondary: oklch(0.96 0.01 270);
+  --secondary-foreground: oklch(0.2 0.01 270);
+  --muted: oklch(0.96 0.01 270);
+  --muted-foreground: oklch(0.48 0.01 270);
+  --accent: oklch(0.96 0.02 15);
+  --accent-foreground: oklch(0.55 0.22 15);
+  --destructive: oklch(0.52 0.24 10);
+  --destructive-foreground: oklch(0.99 0.01 10);
+  --border: oklch(0.92 0.01 270);
+  --input: oklch(0.92 0.01 270);
+  --ring: oklch(0.55 0.22 15);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.55 0.22 15);
+  --chart-2: oklch(0.58 0.18 35);
+  --chart-3: oklch(0.62 0.16 150);
+  --chart-4: oklch(0.60 0.14 200);
+  --chart-5: oklch(0.56 0.12 260);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.99 0.002 270);
+  --sidebar-foreground: oklch(0.15 0.01 270);
+  --sidebar-primary: oklch(0.55 0.22 15);
+  --sidebar-primary-foreground: oklch(0.99 0.01 15);
+  --sidebar-accent: oklch(0.96 0.02 15);
+  --sidebar-accent-foreground: oklch(0.55 0.22 15);
+  --sidebar-border: oklch(0.92 0.01 270);
+  --sidebar-ring: oklch(0.55 0.22 15);
+}
+
+.dark {
+  --background: oklch(0.12 0.01 270);
+  --foreground: oklch(0.92 0.01 270);
+  --card: oklch(0.16 0.01 270);
+  --card-foreground: oklch(0.92 0.01 270);
+  --popover: oklch(0.16 0.01 270);
+  --popover-foreground: oklch(0.92 0.01 270);
+  --primary: oklch(0.62 0.24 15);
+  --primary-foreground: oklch(0.12 0.01 15);
+  --secondary: oklch(0.22 0.02 270);
+  --secondary-foreground: oklch(0.88 0.01 270);
+  --muted: oklch(0.22 0.02 270);
+  --muted-foreground: oklch(0.58 0.01 270);
+  --accent: oklch(0.28 0.04 15);
+  --accent-foreground: oklch(0.92 0.01 15);
+  --destructive: oklch(0.58 0.26 10);
+  --destructive-foreground: oklch(0.12 0.01 10);
+  --border: oklch(0.26 0.02 270);
+  --input: oklch(0.26 0.02 270);
+  --ring: oklch(0.62 0.24 15);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.62 0.24 15);
+  --chart-2: oklch(0.65 0.20 35);
+  --chart-3: oklch(0.68 0.18 150);
+  --chart-4: oklch(0.66 0.16 200);
+  --chart-5: oklch(0.62 0.14 260);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.10 0.01 270);
+  --sidebar-foreground: oklch(0.88 0.01 270);
+  --sidebar-primary: oklch(0.62 0.24 15);
+  --sidebar-primary-foreground: oklch(0.12 0.01 15);
+  --sidebar-accent: oklch(0.28 0.04 15);
+  --sidebar-accent-foreground: oklch(0.92 0.01 15);
+  --sidebar-border: oklch(0.22 0.02 270);
+  --sidebar-ring: oklch(0.62 0.24 15);
+}
+
+@theme inline {
+  /* Shadcn Core Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts Mapping */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar Mapping */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans min-h-screen;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40;
+  }
+}
